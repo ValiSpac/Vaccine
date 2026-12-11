@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------------------
+# Local SQL-injection practice targets (ready-made vulnerable images).
+# Authorized, offline, you own them.
+#
+# sqli-labs  (MySQL)   :8080  -- first run only, initialise the DB:
+#                                http://127.0.0.1:8080/sql-connections/setup-db.php
+#                                then test: http://127.0.0.1:8080/Less-1/?id=1
+# juice-shop (SQLite)  :8081  -- OWASP Juice Shop. no setup. test:
+#                                http://127.0.0.1:8081/rest/products/search?q=apple
+#                                a lone quote leaks a SQLITE_ERROR.
+# ---------------------------------------------------------------------------
+
+services:
+  sqli-labs:
+    image: acgpiano/sqli-labs:latest
+    container_name: vaccine-sqli-labs
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: vaccine-juice-shop
+    ports:
+      - "8081:3000"
+    restart: unless-stopped
